@@ -3,214 +3,212 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FF Diamond Top-Up</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FF Diamond TopUp</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-font-family:Arial,sans-serif;
-color:#fff;
-min-height:100vh;
-background:
-radial-gradient(circle at 50% 15%,#793b1d 0%,transparent 40%),
-linear-gradient(135deg,#100d19,#261322,#11101c);
-}
-header{
-padding:25px 12px;
-text-align:center;
-background:linear-gradient(100deg,#f04408,#ff9d18,#d72c08);
-box-shadow:0 5px 25px #ff650055;
-}
-header h1{font-size:28px;letter-spacing:2px}
-header p{font-size:12px;margin-top:8px}
-.container{max-width:850px;margin:auto;padding:22px 15px}
-.card{
-background:#1c1928;
-border:1px solid #65432f;
-border-radius:18px;
-padding:25px;
-margin-bottom:22px;
-box-shadow:0 12px 35px #0007;
-}
-.login{max-width:470px;margin:35px auto;text-align:center;padding:35px 25px}
-.logo{font-size:65px;margin-bottom:12px;filter:drop-shadow(0 0 15px #ff9e27)}
-h2{color:#ffb64d;margin-bottom:16px}
-.desc{color:#c5bdca;font-size:14px;line-height:1.6;margin-bottom:20px}
-label{display:block;text-align:left;margin:13px 0 7px;color:#ffe1bd;font-size:14px}
-input[type=email],input[type=password],input[type=text]{
-width:100%;padding:15px;background:#100e19;color:white;
-border:1px solid #684b3b;border-radius:10px;font-size:15px;
-outline:none;
-}
-input:focus{border-color:#ff9c25;box-shadow:0 0 10px #ff9c2544}
-button{
-width:100%;padding:16px;margin-top:20px;border:0;
-border-radius:10px;background:linear-gradient(90deg,#ff5400,#ffad20);
-color:white;font-size:16px;font-weight:bold;cursor:pointer;
-}
-.hidden{display:none!important}
-.small{color:#b8afbd;font-size:12px;line-height:1.6;margin-top:16px}
-.packages{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.package{
-background:linear-gradient(145deg,#30233b,#191725);
-border:2px solid #55405b;border-radius:13px;
-padding:19px 8px;text-align:center;cursor:pointer;
-}
-.package:has(input:checked){
-border-color:#ffae26;background:#49301e;
-box-shadow:0 0 17px #ff9e3044;
-}
-.package input{accent-color:#ff9e26}
-.diamond{font-size:28px;color:#55caff;margin-bottom:8px}
-.package strong{display:block;margin:6px}
-footer{text-align:center;padding:24px;color:#a99eae;font-size:12px}
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif}
+header{background:#151e35;padding:18px;text-align:center;font-size:24px;font-weight:bold;color:#ffc928}
+.container{max-width:500px;margin:25px auto;padding:15px}
+.card{background:#18243d;padding:20px;border-radius:15px;margin-bottom:17px}
+h2{color:#ffc928;text-align:center}
+input,select{width:100%;padding:14px;margin:9px 0;border:1px solid #344563;border-radius:9px;background:#10192d;color:white}
+button{width:100%;padding:14px;background:#ffbd24;color:#151515;border:0;border-radius:9px;font-weight:bold;font-size:16px;margin-top:10px;cursor:pointer}
+button:hover{background:#ffda69}
+.small{text-align:center;color:#c4c9d5;cursor:pointer}
+.hidden{display:none}
+.packages{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.package{background:#253552;padding:18px 8px;border-radius:12px;text-align:center;border:2px solid transparent;cursor:pointer}
+.package.selected{border-color:#ffc928}
+.package strong{display:block;color:#ffc928;font-size:20px;margin-bottom:8px}
+.price{color:#fff}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+.nav button{width:auto;flex:1;font-size:12px;padding:12px}
+.notice{font-size:12px;color:#b8c4d8;line-height:1.6}
+.order{padding:12px;background:#253552;border-radius:9px;margin:9px 0}
 </style>
 </head>
 <body>
 
-<header>
-<h1>💎 FF DIAMOND STORE</h1>
-<p>PREMIUM DIAMOND TOP-UP CENTER</p>
-</header>
+<header>💎 FF DIAMOND TOPUP</header>
 
-<main class="container">
+<div class="container">
 
-<!-- LOGIN PAGE -->
-<section id="loginPage" class="card login">
-<div class="logo">💎</div>
-<h2>WELCOME GAMER</h2>
-<p class="desc">Login to continue to FF Diamond Store.</p>
-
-<form id="loginForm">
-<label>Enter Your Email</label>
-<input type="email" id="email" placeholder="Enter Your Email" required>
-
-<label>Enter Your Password</label>
-
- <input type="password" id="password"
- placeholder="Enter your password" required
-
-
- <button type="submit">LOGIN NOW →</button>
-</form>
-
-<p class="small">
-Demo login only. Password is not stored or transmitted.
-Use a dummy password, not your actual email password.
-</p>
-</section>
-
-<!-- STORE PAGE -->
-<section id="shopPage" class="hidden">
-
+<div id="auth">
 <div class="card">
-<h2>🔥 SELECT DIAMOND PACKAGE</h2>
-<p class="desc">Choose your preferred package.</p>
-
-<div class="packages">
-<label class="package">
-<input type="radio" name="package" value="100 Diamonds">
-<div class="diamond">💎</div><strong>100 Diamonds</strong>
-</label>
-
-<label class="package">
-<input type="radio" name="package" value="310 Diamonds">
-<div class="diamond">💎</div><strong>310 Diamonds</strong>
-</label>
-
-<label class="package">
-<input type="radio" name="package" value="520 Diamonds">
-<div class="diamond">💎</div><strong>520 Diamonds</strong>
-</label>
-
-<label class="package">
-<input type="radio" name="package" value="1060 Diamonds">
-<div class="diamond">💎</div><strong>1060 Diamonds</strong>
-</label>
-
-<label class="package">
-<input type="radio" name="package" value="2180 Diamonds">
-<div class="diamond">💎</div><strong>2180 Diamonds</strong>
-</label>
-
-<label class="package">
-<input type="radio" name="package" value="5600 Diamonds">
-<div class="diamond">💎</div><strong>5600 Diamonds</strong>
-</label>
+<h2>💎 Welcome</h2>
+<p style="text-align:center">Create your account or login</p>
+<input id="email" type="email" placeholder="Enter Your Email">
+<input id="password" type="password" placeholder="Create Password (demo only)">
+<button onclick="signup()">SIGN UP</button>
+<button onclick="login()">LOGIN</button>
+<p class="notice">Demo account only. Do not enter your real email password. This demo stores account data locally on this device.</p>
 </div>
+</div>
+
+<div id="dashboard" class="hidden">
+
+<div class="nav">
+<button onclick="showPage('topup')">TOP UP</button>
+<button onclick="showPage('orders')">MY ORDERS</button>
+<button onclick="showPage('account')">ACCOUNT</button>
+<button onclick="logout()">LOGOUT</button>
+</div>
+
+<div id="topup" class="page">
+<div class="card">
+<h2>💎 Select Diamond Package</h2>
+<div class="packages" id="packages"></div>
 </div>
 
 <div class="card">
-<h2>📝 COMPLETE YOUR ORDER</h2>
-
-<form action="https://submit-form.com/YHNHQAOlL" method="POST">
-
-<input type="hidden" name="Customer_Email" id="customerEmail">
-<input type="hidden" name="Selected_Package" id="selectedPackage">
-
-<label>Free Fire Player UID</label>
-<input type="text" name="Player_UID"
-placeholder="Enter Your Player UID" required>
-
-<label>Game Nickname</label>
-<input type="text" name="Nickname"
-placeholder="Enter Your Nickname">
-
-<label>Contact Email</label>
-<input type="email" name="Contact_Email"
-id="contactEmail" placeholder="Enter Contact Email" required>
-
-<button type="submit">SUBMIT ORDER 💎</button>
-</form>
+<h2>Player Information</h2>
+<input id="uid" placeholder="Enter Free Fire Player UID">
+<input id="playerName" placeholder="Player Name (Optional)">
 </div>
 
 <div class="card">
-<h2>🔒 ACCOUNT SAFETY</h2>
-<p class="small">
-Independent order request service. Never share your real
-email password, game password or OTP.
-</p>
+<h2>Payment Method</h2>
+<select id="payment">
+<option value="">Select Payment Method</option>
+<option>EasyPaisa (Demo)</option>
+<option>JazzCash (Demo)</option>
+<option>Bank Transfer (Demo)</option>
+</select>
+<button onclick="placeOrder()">PLACE ORDER</button>
+<p class="notice">Demo checkout only. No real payment is collected and no diamonds are delivered.</p>
 </div>
-</section>
-</main>
+</div>
 
-<footer>💎 FF DIAMOND STORE | INDEPENDENT SERVICE</footer>
+<div id="orders" class="page hidden">
+<div class="card">
+<h2>My Orders</h2>
+<div id="orderList">No orders yet.</div>
+</div>
+</div>
+
+<div id="account" class="page hidden">
+<div class="card">
+<h2>My Account</h2>
+<p id="accountEmail"></p>
+<p>Account Type: Demo User</p>
+<button onclick="logout()">LOGOUT</button>
+</div>
+</div>
+
+</div>
+</div>
 
 <script>
-const loginForm=document.getElementById("loginForm");
+const packages=[
+["100 Diamonds","Rs. 150"],
+["310 Diamonds","Rs. 450"],
+["520 Diamonds","Rs. 700"],
+["1060 Diamonds","Rs. 1400"],
+["2180 Diamonds","Rs. 2800"],
+["5600 Diamonds","Rs. 7000"],
+["Weekly Membership","Rs. 250"],
+["Monthly Membership","Rs. 1000"]
+];
 
-loginForm.addEventListener("submit",function(e){
-e.preventDefault();
+let selected=null;
+let currentUser=null;
 
-const email=document.getElementById("email").value.trim();
-const password=document.getElementById("password").value;
+const users=JSON.parse(localStorage.getItem("ff_demo_users")||"{}");
 
-if(!email || !password){
-alert("Please enter email and demo password.");
-return;
-}
+const packageBox=document.getElementById("packages");
 
-document.getElementById("customerEmail").value=email;
-document.getElementById("contactEmail").value=email;
-
-document.getElementById("loginPage").classList.add("hidden");
-document.getElementById("shopPage").classList.remove("hidden");
-
-document.getElementById("password").value="";
-window.scrollTo({top:0,behavior:"smooth"});
+packages.forEach((p,i)=>{
+let div=document.createElement("div");
+div.className="package";
+div.innerHTML="<strong>"+p[0]+"</strong><span class='price'>"+p[1]+"</span>";
+div.onclick=()=>{
+document.querySelectorAll(".package").forEach(x=>x.classList.remove("selected"));
+div.classList.add("selected");
+selected=p;
+};
+packageBox.appendChild(div);
 });
 
-document.querySelector("#shopPage form").addEventListener("submit",function(e){
-const selected=document.querySelector('input[name="package"]:checked');
-
-if(!selected){
-e.preventDefault();
-alert("Please select a diamond package.");
-return;
+function signup(){
+let e=document.getElementById("email").value.trim().toLowerCase();
+let p=document.getElementById("password").value;
+if(!e||!p){alert("Enter email and password");return;}
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){alert("Enter a valid email");return;}
+if(p.length<6){alert("Password must be at least 6 characters");return;}
+if(users[e]){alert("Account already exists. Please login.");return;}
+users[e]=p;
+localStorage.setItem("ff_demo_users",JSON.stringify(users));
+alert("Demo account created! Now login.");
 }
 
-document.getElementById("selectedPackage").value=selected.value;
+function login(){
+let e=document.getElementById("email").value.trim().toLowerCase();
+let p=document.getElementById("password").value;
+if(users[e]===p){
+currentUser=e;
+document.getElementById("auth").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+document.getElementById("accountEmail").textContent="Email: "+e;
+showPage("topup");
+}else{
+alert("Account not found or incorrect password. Sign up first.");
+}
+}
+
+function logout(){
+currentUser=null;
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("auth").classList.remove("hidden");
+}
+
+function showPage(page){
+document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));
+document.getElementById(page).classList.remove("hidden");
+if(page==="orders")loadOrders();
+}
+
+function placeOrder(){
+let uid=document.getElementById("uid").value.trim();
+let payment=document.getElementById("payment").value;
+if(!selected){alert("Select a diamond package");return;}
+if(!uid){alert("Enter Player UID");return;}
+if(!payment){alert("Select payment method");return;}
+
+let orders=JSON.parse(localStorage.getItem("ff_orders")||"{}");
+if(!orders[currentUser])orders[currentUser]=[];
+
+orders[currentUser].push({
+package:selected[0],
+price:selected[1],
+uid:uid,
+payment:payment,
+status:"Demo - Not Paid",
+date:new Date().toLocaleString()
 });
+
+localStorage.setItem("ff_orders",JSON.stringify(orders));
+alert("Demo order created successfully!");
+selected=null;
+document.querySelectorAll(".package").forEach(x=>x.classList.remove("selected"));
+document.getElementById("uid").value="";
+document.getElementById("payment").value="";
+showPage("orders");
+}
+
+function loadOrders(){
+let orders=JSON.parse(localStorage.getItem("ff_orders")||"{}");
+let list=document.getElementById("orderList");
+list.innerHTML="";
+let myOrders=orders[currentUser]||[];
+if(!myOrders.length){list.textContent="No orders yet.";return;}
+myOrders.slice().reverse().forEach(o=>{
+let div=document.createElement("div");
+div.className="order";
+div.textContent=o.package+" | "+o.price+" | UID: "+o.uid+" | "+o.payment+" | "+o.status+" | "+o.date;
+list.appendChild(div);
+});
+}
 </script>
 </body>
 </html>
